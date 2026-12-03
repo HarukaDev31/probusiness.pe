@@ -340,7 +340,7 @@ class curl {
             var_dump($this->error);
         }
 
-        curl_close($curl);
+        if (PHP_VERSION_ID < 80000) { curl_close($curl); }
 
         if (empty($this->error)){
             return $ret;
@@ -536,6 +536,8 @@ class curl {
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class curl_cache {
+    /** @var int */
+    public $ttl = 1200;
     /** @var string */
     public $dir = '';
     /**
